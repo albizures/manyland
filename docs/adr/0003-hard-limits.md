@@ -10,7 +10,7 @@ Like PICO-8, a small fixed box makes the engine simpler and gives agents clear c
 
 - Resolution: 240×160.
 - Tiles: native 16×16 (no 8×8 metatiles). Asset files enforce it as a pixelgen Profile Check scoped by Tag (`check size 16x16 tag tile`); the constant stays.
-- Color: multiple palettes of 15 colors plus transparent, in pixelgen format; the packer maps `.` to slot 0 and color *k* to slot *k+1*. Each asset declares which palette it uses (its `palette` line).
+- Color: multiple palettes of 15 colors plus transparent, in pixelgen format; the packer maps `.` to slot 0 and color *k* to slot *k+1*. Each asset declares which palette it uses (its `palette` line). The 16-slot palette constant is unchanged: 15 colors plus transparent still fill 16 slots.
 - Tick: fixed 60 Hz.
 
 These are constants. Changing one requires a new ADR.
