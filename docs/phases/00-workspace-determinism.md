@@ -67,7 +67,11 @@ All resolved in a grilling session (2026-11-24); answers recorded in place below
 
 ## Outcome
 
-_Filled in at close._
+Closed 2026-12-11.
+
+- **Built**: four crates with the ADR-0002 dependency rules tested; a headless, seeded run from a self-contained text replay; the command dump; golden replays; property tests; determinism bans in `engine` and `game`, enforced through `cargo test`.
+- **Decided**: replay and dump syntaxes, eight-button input with derived pressed/released, the `Game` trait (`init`/`update`/`draw(&self)`), SplitMix64 and overflow checks in every profile (ADR-0001). ADR-0002 holds as written: `--renderer` describes where `runner` is heading.
+- **Moved on**: `--renderer` and the text renderer go to phase 01. There is no CI yet; `cargo test` is the gate.
 
 - **Mutation testing, outside Boundaries** (2026-11-26, human-approved): `.cargo/mutants.toml` configures `cargo mutants` for `engine` and `game`, run by hand (not a gate). The first run missed 3 of 100 viable mutants in `input.rs` (`ButtonState::with` on a held button, `Input::released`), now covered by tests; the rest are caught, including with property tests skipped, so proptest's random seed stays unpinned.
 - **Complexity lints** (2026-11-26): `cognitive_complexity`, `too_many_lines` and `excessive_nesting` at `deny`, in `[workspace.lints.clippy]` and repeated in the `engine`/`game` `[lints]` tables (Cargo can't inherit workspace lints and add to them). Thresholds are in the root `clippy.toml`: the defaults 25 and 100 lines, and nesting 4, which allows three nested blocks in a free function. `impl` and `mod` blocks count as a level, so methods and in-module tests get two. Reaching 4 meant flattening `Replay::parse`'s `end` check, an exhaustive loop in `input.rs`'s tests and the ban test's float scanner. A gate: the clean-clippy test covers the whole workspace, and exceptions take `#[expect(clippy::…, reason = "…")]`. They need no fixture marker, because only bans do. `too_many_arguments` is already on by default.
