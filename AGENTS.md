@@ -4,7 +4,7 @@ Rust workspace (engine, graphics, game, runner) for an open-world RPG on a custo
 
 ## Current phase
 
-Phase 00: `docs/phases/00-workspace-determinism.md`. Read before planning, picking up a ticket, or judging whether work is in scope. Changes outside its Boundaries need a human.
+None: phase 00 is done and phase 01's file isn't written yet. Don't start phase 01 work until it is. Roadmap: `docs/phases/README.md`.
 
 Vision: `docs/VISION.md`. Read only when drafting or revising a phase.
 
@@ -21,14 +21,6 @@ Sprites and palettes are [pixelgen](https://github.com/albizures/pixelgen) forma
 - Run `pixelgen --help` for the commands.
 
 ## Agent skills
-
-### Issue tracker
-
-Issues live in GitHub Issues on `albizures/manyland` (`gh` CLI). See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Default vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), applied as GitHub labels. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 

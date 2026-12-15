@@ -1,6 +1,9 @@
 # Glossary
 
 - **Phase**: a roadmap stage with its own file in `docs/phases/`. Exactly one phase is current; `AGENTS.md` points at it.
+- **The RPG**: the open-world game described in `docs/VISION.md`, which the phases lead to. _Avoid_: "the game", now that there are several.
+- **Phase game**: a small, finished game that a phase ships, fit to hand to someone else. It tries out something the RPG might need, and keeps working after its phase closes until it is retired. _Avoid_: mini-game, demo, prototype.
+- **Retired**: said of a phase game deliberately removed from the workspace instead of being fixed after an engine change.
 - **Exit criteria**: the checkable list in a phase file; when all hold, the phase can close.
 - **Frame description**: the list of draw commands the engine records for one tick.
 - **Draw command**: one entry in a frame description (e.g. `spr`, `print`), carrying ids rather than pixels.

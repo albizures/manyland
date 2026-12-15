@@ -4,7 +4,7 @@ The roadmap, one phase at a time. `AGENTS.md` points at the current phase; work 
 
 | #  | Phase | Status |
 |----|-------|--------|
-| 00 | [Workspace & determinism](00-workspace-determinism.md): four crates, seeded headless run, replay, golden command dump | current |
+| 00 | [Workspace & determinism](00-workspace-determinism.md): four crates, seeded headless run, replay, golden command dump | done |
 | 01 | Agent's eyes: draw API, text renderer, `runner --renderer text`, golden text frames | planned |
 | 02 | Assets & pixels: text palette/sprite/tile formats with file:line errors, pixel renderer, hot reload | planned |
 | 03 | World model: tiles, chunks, camera, collision, movement on a hand-written chunk | planned |
@@ -28,10 +28,10 @@ A phase's full file is written at the gate before it, using what earlier phases 
 
 ## Tickets
 
-Work inside a phase lives in GitHub issues titled `Phase NN: <summary>` (see `docs/agents/issue-tracker.md`).
+Work inside a phase lives in tickets titled `Phase NN: <summary>`.
 
 ## Closing a phase
 
-1. When every exit criterion holds, the agent opens an issue `Phase NN: close phase` labelled `ready-for-human`, listing evidence per criterion and a draft Outcome.
+1. When every exit criterion holds, the agent opens a ticket `Phase NN: close phase` for the human, listing evidence per criterion and a draft Outcome.
 2. The human reviews, fills the phase file's Outcome, marks it `done` here, writes the next phase file, and moves the `AGENTS.md` pointer.
 3. Anything later phases must respect goes into an ADR, not into a closed phase's Outcome.
