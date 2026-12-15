@@ -3,14 +3,22 @@
 - **Phase**: a roadmap stage with its own file in `docs/phases/`. Exactly one phase is current; `AGENTS.md` points at it.
 - **The RPG**: the open-world game described in `docs/VISION.md`, which the phases lead to. _Avoid_: "the game", now that there are several.
 - **Phase game**: a small, finished game that a phase ships, fit to hand to someone else. It tries out something the RPG might need, and keeps working after its phase closes until it is retired. _Avoid_: mini-game, demo, prototype.
-- **Retired**: said of a phase game deliberately removed from the workspace instead of being fixed after an engine change.
+- **Kickoff**: choosing a phase's **phase game** and writing its Game section, done while writing the **phase** file at the gate before the phase.
+- **Retired**: said of a **phase game** deliberately removed from the workspace instead of being fixed after an engine change. Its published copy stays online.
+- **Attempt**: one try at a **phase game** from its start to a win or a loss. A **run** holds many. _Avoid_: run, game (for one try).
+- **Host**: the program that drives a **run**: it owns the loop, clock, keys, files, launch **seed** and quitting. The terminal host comes first; a web host follows.
 - **Exit criteria**: the checkable list in a phase file; when all hold, the phase can close.
 - **Frame description**: the list of draw commands the engine records for one tick.
 - **Draw command**: one entry in a frame description (e.g. `spr`, `print`), carrying ids rather than pixels.
 - **Renderer**: a `graphics` component that turns a frame description into output.
 - **Text renderer**: a renderer whose output is characters, read by tests and agents. Not the command dump.
 - **Command dump**: the text serialization of a run's frame descriptions: one line per draw command, and a placeholder line for a tick that draws nothing. Not a renderer's output. _Avoid_: calling it a text frame (a text frame is what the text renderer produces).
+- **Tick**: one 60 Hz step of the engine; time inside the engine is the tick count. _Avoid_: frame, turn (a turn is one player action in a turn-based game).
+- **Run**: one seeded execution of a game, from launch to quit, driven by a **host** and recorded as one **replay**.
+- **Golden text frame**: the text renderer's characters for a tick, stored beside a golden **replay** for tests and agents to diff.
+- **Text sprite**: the 4x2 characters, name and colour a game gives a sprite id for the text renderer.
+- **Step budget**: the fixed number of steps of a long job (a search, making a level) a game does per **tick**, so the work spreads across ticks without time or threads.
 - **Headless**: running the engine with no window and no renderer required.
 - **Seed**: the integer that, with the inputs, fully determines a run (ADR-0001).
 - **Button state**: which of the eight buttons (D-pad, A, B, Start, Select) are held on a tick. "Pressed" and "released" are derived by comparing with the previous tick. _Avoid_: input event.
-- **Replay**: a self-contained text file holding a seed, the button-state changes, and the run's length; it alone reproduces a run.
+- **Replay**: a self-contained text file naming its game and holding a **seed**, the button-state changes, and the **run**'s length; it alone reproduces a run with the same build.
