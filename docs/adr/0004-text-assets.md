@@ -13,7 +13,7 @@ PICO-8 keeps code and assets in one text cart. Carts cap size and force one shar
 - Sprites and palettes use pixelgen format 1. `assets/` is a pixelgen Project, with its `pixelgen.profile` at `assets/`.
 - Tiles, maps and the other formats still get their own syntax in the phase that introduces each.
 - Loaders report errors as `file:line[:col]` with stable codes.
-- The phase 02 loader vendors pixelgen's `spec/format/1/` at a recorded pixelgen commit and must pass its load and flatten cases.
+- The phase 02 loader vendors pixelgen's `format/1/` at a recorded pixelgen commit and must pass its load and flatten cases.
 
 ## Consequences
 
