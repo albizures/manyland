@@ -28,9 +28,9 @@ Rules that must hold for every input get a property test.
 
 ## Sprites (pixelgen)
 
-Sprites and palettes are [pixelgen](https://github.com/albizures/pixelgen) format 1 files. The pixelgen Project root is `assets/`, with `pixelgen.profile` there (both arrive in phase 02).
+Sprites and palettes are [pixelgen-rs](https://github.com/albizures/pixelgen-rs) format 1 files (pixelgen 0.2.0 or later). The pixelgen Project root is `assets/`, with `pixelgen.profile` there (both arrive in phase 02).
 
-- `pixelgen` must be on PATH. If it isn't, install it from a pixelgen checkout: `pnpm install && pnpm build && pnpm add -g link:.` (Node 24+).
+- `pixelgen` must be on PATH. If it isn't, install it from the latest release: `gh release download -R albizures/pixelgen-rs -p install.sh -O - | sh`.
 - Sprite pixels change only through `pixelgen` commands (`set`, `fill`, `replace`, `move`, `new`, `resize`); edit header lines, palettes and the profile as text.
 - Run `pixelgen --help` for the commands.
 

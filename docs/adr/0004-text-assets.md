@@ -1,6 +1,6 @@
 # 0004. Text assets, no carts
 
-Status: accepted (amended 2026-12-07 with the pixelgen format 1 bullets, from the pixelgen v1 spec)
+Status: accepted (amended 2026-12-07 with the pixelgen format 1 bullets, from the pixelgen v1 spec; amended 2026-12-21 to vendor from pixelgen-rs, from the pixelgen-rs Viewer spec)
 
 ## Context
 
@@ -13,7 +13,7 @@ PICO-8 keeps code and assets in one text cart. Carts cap size and force one shar
 - Sprites and palettes use pixelgen format 1. `assets/` is a pixelgen Project, with its `pixelgen.profile` at `assets/`.
 - Tiles, maps and the other formats still get their own syntax in the phase that introduces each.
 - Loaders report errors as `file:line[:col]` with stable codes.
-- The phase 02 loader vendors pixelgen's `format/1/` at a recorded pixelgen commit and must pass its load and flatten cases.
+- The phase 02 loader vendors [pixelgen-rs](https://github.com/albizures/pixelgen-rs)'s `format/1/` at a recorded pixelgen-rs commit and must pass its load and flatten cases. The TypeScript pixelgen is archived.
 
 ## Consequences
 
